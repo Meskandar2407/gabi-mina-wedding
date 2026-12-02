@@ -262,6 +262,9 @@
           <option value="venue">Venue-Provided</option>
           <option value="external">External / Planner</option>
         </select>
+        <select id="budget-filter-venue" class="input select-sm">
+          <option value="all">All Venues</option>
+        </select>
       </div>
 
       <!-- Expenses List -->
@@ -278,6 +281,7 @@
           </p>
         </div>
         <div class="toolbar-actions">
+          <button class="btn btn-outline" id="btn-bulk-guests" type="button">+ Bulk Add</button>
           <button class="btn btn-primary" id="btn-add-guest" type="button">+ Add Guest / Party</button>
         </div>
       </div>
@@ -435,6 +439,12 @@
             </select>
           </div>
         </div>
+        <div class="form-group">
+          <label for="expense-venue">Linked Venue (Optional)</label>
+          <select id="expense-venue" class="input">
+            <option value="">General / Not tied to a specific venue</option>
+          </select>
+        </div>
         <div class="form-grid-2">
           <div class="form-group">
             <label for="expense-vendor">Vendor / Contact</label>
@@ -562,6 +572,54 @@
     </div>
   </div>
 
+  <!-- Bulk Add Guests Modal -->
+  <div class="modal-backdrop hidden" id="modal-bulk-guests" role="dialog" aria-modal="true" aria-labelledby="modal-bulk-guests-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-bulk-guests-title">Bulk Add Guests</h3>
+        <button class="modal-close" data-close-modal="modal-bulk-guests" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="form-bulk-guests" class="modal-body">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="bulk-guest-side">Default Side</label>
+            <select id="bulk-guest-side" class="input">
+              <option value="Gabi">Gabi’s Side</option>
+              <option value="Mina">Mina’s Side</option>
+              <option value="Mutual">Mutual</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bulk-guest-group">Default Group</label>
+            <input type="text" id="bulk-guest-group" class="input" placeholder="e.g. Family, Friends" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bulk-guest-status">Default RSVP Status</label>
+          <select id="bulk-guest-status" class="input">
+            <option value="not_sent">Not Invited Yet</option>
+            <option value="invited">Invitation Sent (Awaiting)</option>
+            <option value="confirmed">Confirmed Attending</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bulk-guest-lines">Paste Guest Names (one per line; optional ", headcount")</label>
+          <textarea
+            id="bulk-guest-lines"
+            class="input textarea"
+            rows="7"
+            required
+            placeholder="Uncle Mark &amp; Family, 4&#10;Sarah &amp; Karim, 2&#10;Nour El-Din&#10;Maya Hassan"
+          ></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-bulk-guests" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add All Guests</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Cloud Sync & Share Modal -->
   <div class="modal-backdrop hidden" id="modal-sync" role="dialog" aria-modal="true" aria-labelledby="modal-sync-title">
     <div class="modal">
@@ -622,7 +680,7 @@
             Import Backup (.json)
             <input type="file" id="input-import-json" accept="application/json" hidden />
           </label>
-          <button class="btn btn-ghost btn-sm danger-text" id="btn-reset-demo" type="button">Reset Sample Data</button>
+          <button class="btn btn-ghost btn-sm danger-text" id="btn-reset-demo" type="button">Clear All Data</button>
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "gabi_mina_wedding_v1";
+  const STORAGE_KEY = "gabi_mina_wedding_v2";
   const SYNC_CONFIG_KEY = "gabi_mina_supabase_sync_v1";
 
   const CATEGORIES = [
@@ -30,175 +30,9 @@
       currency: "$",
       weddingDate: "2027-10-15",
     },
-    venues: [
-      {
-        id: "v-safir",
-        name: "Safir Hotel",
-        location: "Waterfront / City Center",
-        baseCost: 14500,
-        capacity: 250,
-        shortlisted: true,
-        ratings: {
-          landscape: 4,
-          rooms: 5,
-          food: 5,
-          service: 4,
-          value: 4,
-        },
-        included: [
-          "Food & Buffet Catering",
-          "Main Ballroom",
-          "Bridal Suite (1 Night)",
-          "Valet Parking",
-          "Service Staff",
-        ],
-        excluded: [
-          "Tables & Chairs",
-          "DJ & Sound System",
-          "Photographer & Videographer",
-          "Wedding Planner",
-          "Floral & Stage Decor",
-        ],
-        notes:
-          "Hotel provides full catering and great rooms for guests, but tables, DJ, and photography must be arranged externally with our wedding planner.",
-      },
-      {
-        id: "v-jardin",
-        name: "Le Jardin Estate",
-        location: "Garden & Open Air",
-        baseCost: 17000,
-        capacity: 300,
-        shortlisted: false,
-        ratings: {
-          landscape: 5,
-          rooms: 3,
-          food: 4,
-          service: 4,
-          value: 3,
-        },
-        included: [
-          "Outdoor Garden Landscape",
-          "Tables & Chairs",
-          "Basic String Lighting",
-          "Generator Backup",
-        ],
-        excluded: [
-          "Food & Catering",
-          "DJ & Sound System",
-          "Photographer & Videographer",
-          "Guest Rooms (No Hotel)",
-        ],
-        notes:
-          "Stunning outdoor landscape and tables are included, but no on-site rooms for guests and catering must be hired externally.",
-      },
-    ],
-    expenses: [
-      {
-        id: "e-1",
-        title: "Safir Hotel — Venue & Food Quote",
-        category: "Food & Catering",
-        source: "venue",
-        vendor: "Safir Hotel",
-        amount: 14500,
-        dueDate: "2027-06-01",
-        notes: "Includes buffet catering and ballroom rental; tables excluded.",
-        payments: [
-          { id: "p-101", amount: 3000, date: "2026-12-01", note: "Initial Reservation Deposit" },
-        ],
-      },
-      {
-        id: "e-2",
-        title: "Tables, Chiavari Chairs & Linens",
-        category: "Tables & Rentals",
-        source: "external",
-        vendor: "Via Wedding Planner",
-        amount: 2400,
-        dueDate: "2027-08-15",
-        notes: "Needed externally since Safir Hotel does not provide tables.",
-        payments: [
-          { id: "p-102", amount: 600, date: "2026-12-02", note: "Booking retainer" },
-        ],
-      },
-      {
-        id: "e-3",
-        title: "Wedding Planner Full Coordination",
-        category: "Wedding Planner",
-        source: "external",
-        vendor: "Atelier Events",
-        amount: 3200,
-        dueDate: "2027-05-01",
-        notes: "Coordinates external DJ, photographer, tables, and timeline.",
-        payments: [
-          { id: "p-103", amount: 1000, date: "2026-11-20", note: "1st Installment" },
-        ],
-      },
-      {
-        id: "e-4",
-        title: "DJ & Sound + Dancefloor Lighting",
-        category: "DJ & Sound",
-        source: "external",
-        vendor: "DJ Karim (External)",
-        amount: 1800,
-        dueDate: "2027-09-10",
-        notes: "Booked externally with planner.",
-        payments: [],
-      },
-      {
-        id: "e-5",
-        title: "Photography & Cinema Package",
-        category: "Photographer & Video",
-        source: "external",
-        vendor: "Lumière Studio",
-        amount: 2900,
-        dueDate: "2027-09-01",
-        notes: "Full day coverage + 2 photographers.",
-        payments: [
-          { id: "p-104", amount: 900, date: "2026-11-28", note: "Save-the-date deposit" },
-        ],
-      },
-    ],
-    guests: [
-      {
-        id: "g-1",
-        name: "Nabil & Sarah Mansour",
-        side: "Gabi",
-        group: "Family",
-        count: 4,
-        sent: true,
-        status: "confirmed",
-        notes: "VIP family table",
-      },
-      {
-        id: "g-2",
-        name: "Tarek & Dina El-Sayed",
-        side: "Mina",
-        group: "Family",
-        count: 2,
-        sent: true,
-        status: "confirmed",
-        notes: "Needs hotel room at Safir",
-      },
-      {
-        id: "g-3",
-        name: "University Friends Group",
-        side: "Mutual",
-        group: "Friends",
-        count: 6,
-        sent: true,
-        status: "invited",
-        notes: "Awaiting final headcount",
-      },
-      {
-        id: "g-4",
-        name: "Mina’s Work Colleagues",
-        side: "Mina",
-        group: "Colleagues",
-        count: 5,
-        sent: false,
-        status: "not_sent",
-        notes: "Send digital invite in Jan",
-      },
-    ],
+    venues: [],
+    expenses: [],
+    guests: [],
   };
 
   const DEFAULT_SYNC_CONFIG = {
@@ -723,11 +557,13 @@
     const catFilter = document.getElementById("budget-filter-category").value;
     const statusFilter = document.getElementById("budget-filter-status").value;
     const sourceFilter = document.getElementById("budget-filter-source").value;
+    const venueFilter = document.getElementById("budget-filter-venue").value;
 
     const filtered = state.expenses.filter((e) => {
       const t = getExpenseTotals(e);
       if (catFilter !== "all" && e.category !== catFilter) return false;
       if (sourceFilter !== "all" && e.source !== sourceFilter) return false;
+      if (venueFilter !== "all" && (e.venueId || "") !== venueFilter) return false;
       if (statusFilter !== "all" && t.status !== statusFilter) return false;
       if (search) {
         const hay = `${e.title} ${e.vendor} ${e.category} ${e.notes}`.toLowerCase();
@@ -756,6 +592,10 @@
           e.source === "venue"
             ? `<span class="chip chip-included">Venue-Provided</span>`
             : `<span class="chip" style="background:var(--gold-soft);color:var(--gold)">External / Planner</span>`;
+        const linkedVenue = e.venueId ? state.venues.find((v) => v.id === e.venueId) : null;
+        const venueBadge = linkedVenue
+          ? `<span class="chip" style="background:var(--bg-soft)">🏛 ${escapeHtml(linkedVenue.name)}</span>`
+          : "";
 
         return `
           <article class="expense-card">
@@ -769,6 +609,7 @@
 
             <div class="chip-list">
               ${sourceBadge}
+              ${venueBadge}
               ${e.dueDate ? `<span class="chip" style="background:var(--bg-soft)">Due: ${e.dueDate}</span>` : ""}
             </div>
 
@@ -876,7 +717,30 @@
       .join("");
   }
 
+  function refreshVenueSelects() {
+    const filterSel = document.getElementById("budget-filter-venue");
+    const prevFilter = filterSel.value;
+    filterSel.innerHTML = `<option value="all">All Venues</option>`;
+    state.venues.forEach((v) => {
+      filterSel.insertAdjacentHTML("beforeend", `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)}</option>`);
+    });
+    if ([...filterSel.options].some((o) => o.value === prevFilter)) {
+      filterSel.value = prevFilter;
+    }
+
+    const expSel = document.getElementById("expense-venue");
+    const prevExp = expSel.value;
+    expSel.innerHTML = `<option value="">General / Not tied to a specific venue</option>`;
+    state.venues.forEach((v) => {
+      expSel.insertAdjacentHTML("beforeend", `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)}</option>`);
+    });
+    if ([...expSel.options].some((o) => o.value === prevExp)) {
+      expSel.value = prevExp;
+    }
+  }
+
   function renderAll() {
+    refreshVenueSelects();
     updateCountdown();
     renderOverview();
     renderVenues();
@@ -922,11 +786,13 @@
   }
 
   function openExpenseModal(exp = null) {
+    refreshVenueSelects();
     document.getElementById("modal-expense-title").textContent = exp ? "Edit Quote / Cost" : "Add Quote / Cost";
     document.getElementById("expense-id").value = exp ? exp.id : "";
     document.getElementById("expense-title").value = exp ? exp.title : "";
     document.getElementById("expense-category").value = exp ? exp.category : CATEGORIES[0];
-    document.getElementById("expense-source").value = exp ? exp.source || "external" : "external";
+    document.getElementById("expense-source").value = exp ? exp.source || "external" : "venue";
+    document.getElementById("expense-venue").value = exp ? exp.venueId || "" : "";
     document.getElementById("expense-vendor").value = exp ? exp.vendor || "" : "";
     document.getElementById("expense-amount").value = exp ? exp.amount : "";
     document.getElementById("expense-due").value = exp ? exp.dueDate || "" : "";
@@ -1111,7 +977,7 @@
 
     // Budget Filters & Add
     document.getElementById("btn-add-expense").addEventListener("click", () => openExpenseModal());
-    ["budget-search", "budget-filter-category", "budget-filter-status", "budget-filter-source"].forEach((id) => {
+    ["budget-search", "budget-filter-category", "budget-filter-status", "budget-filter-source", "budget-filter-venue"].forEach((id) => {
       document.getElementById(id).addEventListener("input", renderBudget);
       document.getElementById(id).addEventListener("change", renderBudget);
     });
@@ -1157,6 +1023,7 @@
         title: document.getElementById("expense-title").value.trim(),
         category: document.getElementById("expense-category").value,
         source: document.getElementById("expense-source").value,
+        venueId: document.getElementById("expense-venue").value,
         vendor: document.getElementById("expense-vendor").value.trim(),
         amount: Number(document.getElementById("expense-amount").value) || 0,
         dueDate: document.getElementById("expense-due").value,
@@ -1215,6 +1082,57 @@
 
     // Guests
     document.getElementById("btn-add-guest").addEventListener("click", () => openGuestModal());
+    document.getElementById("btn-bulk-guests").addEventListener("click", () => {
+      document.getElementById("bulk-guest-lines").value = "";
+      openModal("modal-bulk-guests");
+    });
+
+    document.getElementById("form-bulk-guests").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const side = document.getElementById("bulk-guest-side").value;
+      const group = document.getElementById("bulk-guest-group").value.trim();
+      const status = document.getElementById("bulk-guest-status").value;
+      const sent = status === "invited" || status === "confirmed";
+      const lines = document
+        .getElementById("bulk-guest-lines")
+        .value.split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      let added = 0;
+      lines.forEach((line) => {
+        const parts = line.split(",");
+        let count = 1;
+        let name = line;
+        if (parts.length > 1) {
+          const maybeNum = Number(parts[parts.length - 1].trim());
+          if (!Number.isNaN(maybeNum) && maybeNum >= 1) {
+            count = Math.floor(maybeNum);
+            name = parts.slice(0, -1).join(",").trim();
+          }
+        }
+        if (name) {
+          state.guests.push({
+            id: uid("g"),
+            name,
+            side,
+            group,
+            count,
+            status,
+            sent,
+            notes: "",
+          });
+          added++;
+        }
+      });
+
+      if (added > 0) {
+        saveState();
+        renderAll();
+        closeModal("modal-bulk-guests");
+        showToast(`Added ${added} guest ${added === 1 ? "entry" : "entries"}!`);
+      }
+    });
     ["guest-search", "guest-filter-side", "guest-filter-status"].forEach((id) => {
       document.getElementById(id).addEventListener("input", renderGuests);
       document.getElementById(id).addEventListener("change", renderGuests);
@@ -1383,12 +1301,12 @@
     });
 
     document.getElementById("btn-reset-demo").addEventListener("click", () => {
-      if (confirm("Reset to the default sample data (Safir Hotel, sample quotes & guests)?")) {
+      if (confirm("Clear all venues, quotes, payments, and guests to start fresh?")) {
         state = structuredClone(DEFAULT_STATE);
         saveState();
         renderAll();
         closeModal("modal-sync");
-        showToast("Sample data restored.");
+        showToast("All data cleared.");
       }
     });
   }
