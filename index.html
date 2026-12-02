@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabi &amp; Mina — Wedding Atelier &amp; Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- Top Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-monogram" aria-hidden="true">G &amp; M</div>
+        <div>
+          <p class="eyebrow">Wedding Atelier &amp; Cost Planner</p>
+          <h1 class="brand-title">Gabi <span class="amp">&amp;</span> Mina</h1>
+        </div>
+      </div>
+
+      <div class="header-countdown" id="header-countdown">
+        <div class="countdown-pill">
+          <span class="countdown-date">October 15, 2027</span>
+          <span class="countdown-sep">•</span>
+          <span class="countdown-days" id="header-days-left">— days left</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-sync-modal" type="button" title="Cloud Sync &amp; Backup">
+          <span class="sync-dot" id="sync-status-dot"></span>
+          <span id="sync-status-label">Local &amp; Share</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-settings-modal" type="button" title="Currency &amp; Preferences">
+          ⚙ Settings
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="main-nav" aria-label="Main sections">
+      <div class="container nav-inner">
+        <button class="nav-tab active" data-tab="overview" type="button">
+          <span class="nav-icon">◈</span> Overview
+        </button>
+        <button class="nav-tab" data-tab="venues" type="button">
+          <span class="nav-icon">🏛</span> Venues &amp; Compare
+        </button>
+        <button class="nav-tab" data-tab="budget" type="button">
+          <span class="nav-icon">💳</span> Budget &amp; Payments
+        </button>
+        <button class="nav-tab" data-tab="guests" type="button">
+          <span class="nav-icon">✉</span> Guest List &amp; RSVPs
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <!-- Hero Countdown Banner -->
+      <div class="hero-card">
+        <div class="hero-left">
+          <p class="eyebrow light">Counting Down To Forever</p>
+          <h2 class="hero-title">Friday, October 15, 2027</h2>
+          <p class="hero-subtitle" id="countdown-subtitle">
+            Every detail curated for Gabi &amp; Mina’s celebration.
+          </p>
+          <div class="timeline-progress-wrap">
+            <div class="timeline-progress-labels">
+              <span>Planning Journey</span>
+              <span id="countdown-months-weeks">— months • — weeks remaining</span>
+            </div>
+            <div class="progress-track dark">
+              <div class="progress-fill gold" id="countdown-progress-bar" style="width: 35%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="countdown-grid" id="countdown-boxes">
+          <div class="cd-box">
+            <span class="cd-num" id="cd-days">000</span>
+            <span class="cd-label">Days</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-label">Hours</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-mins">00</span>
+            <span class="cd-label">Minutes</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-secs">00</span>
+            <span class="cd-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">Total Quoted Costs</span>
+            <span class="kpi-badge" id="kpi-items-count">0 items</span>
+          </div>
+          <div class="kpi-value" id="kpi-total-quoted">$0</div>
+          <div class="kpi-sub">
+            <span id="kpi-paid-pct">0%</span> paid so far
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill sage" id="kpi-budget-bar" style="width: 0%"></div>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">Paid vs. Remaining</span>
+            <span class="kpi-badge gold" id="kpi-paid-badge">Remaining</span>
+          </div>
+          <div class="kpi-value" id="kpi-total-remaining">$0</div>
+          <div class="kpi-sub">
+            Remaining balance (<span id="kpi-total-paid">$0</span> paid)
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">Venue Shortlist</span>
+            <span class="kpi-badge gold" id="kpi-venues-count">0 venues</span>
+          </div>
+          <div class="kpi-value" id="kpi-top-venue">—</div>
+          <div class="kpi-sub" id="kpi-top-venue-rating">Top rated option</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">Guest Confirmations</span>
+            <span class="kpi-badge" id="kpi-invites-sent">0 sent</span>
+          </div>
+          <div class="kpi-value" id="kpi-guests-confirmed">0</div>
+          <div class="kpi-sub" id="kpi-guests-total-sub">of 0 total guests</div>
+        </article>
+      </div>
+
+      <!-- Two-column Overview Details -->
+      <div class="overview-grid">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3>Upcoming &amp; Due Payments</h3>
+              <p class="muted">Quotes with remaining balances sorted by due date</p>
+            </div>
+            <button class="btn btn-outline btn-sm" data-goto-tab="budget" type="button">Manage All →</button>
+          </div>
+          <div id="overview-due-list" class="stack-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3>Cost Breakdown by Category</h3>
+              <p class="muted">Quoted vs. paid across wedding categories</p>
+            </div>
+            <button class="btn btn-outline btn-sm" data-goto-tab="budget" type="button">Add Quote →</button>
+          </div>
+          <div id="overview-category-bars" class="category-bars"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VENUES & COMPARE ==================== -->
+    <section id="tab-venues" class="tab-panel">
+      <div class="section-toolbar">
+        <div>
+          <h2 class="section-title">Venues &amp; Comparison</h2>
+          <p class="muted">
+            Log what each venue provides internally vs. external vendors, and rate Landscape, Rooms &amp; more out of 5 stars.
+          </p>
+        </div>
+        <div class="toolbar-actions">
+          <div class="view-toggle" role="group" aria-label="Venue view mode">
+            <button class="toggle-btn active" id="btn-venue-cards-view" type="button">Cards</button>
+            <button class="toggle-btn" id="btn-venue-compare-view" type="button">Compare Matrix</button>
+          </div>
+          <button class="btn btn-primary" id="btn-add-venue" type="button">+ Add Venue</button>
+        </div>
+      </div>
+
+      <!-- Venue Cards View -->
+      <div id="venue-cards-container" class="venue-grid"></div>
+
+      <!-- Venue Comparison Matrix View -->
+      <div id="venue-compare-container" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h3>Side-by-Side Venue Comparison</h3>
+            <p class="muted">Compare internal inclusions, missing items (external), ratings, and estimated totals</p>
+          </div>
+        </div>
+        <div class="table-scroll" id="venue-compare-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BUDGET & PAYMENTS ==================== -->
+    <section id="tab-budget" class="tab-panel">
+      <div class="section-toolbar">
+        <div>
+          <h2 class="section-title">Costs, Quotes &amp; Payments</h2>
+          <p class="muted">
+            Track vendor quotes, log partial payments towards any item, monitor remaining balances, and set due dates.
+          </p>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-primary" id="btn-add-expense" type="button">+ Add Quote / Cost</button>
+        </div>
+      </div>
+
+      <!-- Budget Summary Strip -->
+      <div class="budget-strip card">
+        <div class="strip-stat">
+          <span class="strip-label">Total Budget / Quotes</span>
+          <strong class="strip-val" id="budget-strip-total">$0</strong>
+        </div>
+        <div class="strip-stat">
+          <span class="strip-label">Total Paid</span>
+          <strong class="strip-val sage-text" id="budget-strip-paid">$0</strong>
+        </div>
+        <div class="strip-stat">
+          <span class="strip-label">Remaining Balance</span>
+          <strong class="strip-val accent-text" id="budget-strip-left">$0</strong>
+        </div>
+        <div class="strip-stat">
+          <span class="strip-label">Due Soon / Overdue</span>
+          <strong class="strip-val danger-text" id="budget-strip-due">0 items</strong>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <input type="search" id="budget-search" class="input" placeholder="Search item, vendor, or notes..." />
+        <select id="budget-filter-category" class="input select-sm">
+          <option value="all">All Categories</option>
+        </select>
+        <select id="budget-filter-status" class="input select-sm">
+          <option value="all">All Payment Statuses</option>
+          <option value="unpaid">Unpaid</option>
+          <option value="partial">Partially Paid</option>
+          <option value="paid">Fully Paid</option>
+          <option value="overdue">Overdue</option>
+        </select>
+        <select id="budget-filter-source" class="input select-sm">
+          <option value="all">Venue &amp; External</option>
+          <option value="venue">Venue-Provided</option>
+          <option value="external">External / Planner</option>
+        </select>
+      </div>
+
+      <!-- Expenses List -->
+      <div id="expenses-list" class="expenses-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 4: GUEST LIST & RSVPS ==================== -->
+    <section id="tab-guests" class="tab-panel">
+      <div class="section-toolbar">
+        <div>
+          <h2 class="section-title">Guest List &amp; Invitations</h2>
+          <p class="muted">
+            Log guests, track invitations sent, and monitor confirmed attendees.
+          </p>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-primary" id="btn-add-guest" type="button">+ Add Guest / Party</button>
+        </div>
+      </div>
+
+      <!-- Guest Summary Strip -->
+      <div class="budget-strip card">
+        <div class="strip-stat">
+          <span class="strip-label">Total Guests (Headcount)</span>
+          <strong class="strip-val" id="guest-stat-total">0</strong>
+        </div>
+        <div class="strip-stat">
+          <span class="strip-label">Invitations Sent</span>
+          <strong class="strip-val gold-text" id="guest-stat-sent">0</strong>
+        </div>
+        <div class="strip-stat">
+          <span class="strip-label">Confirmed Attending</span>
+          <strong class="strip-val sage-text" id="guest-stat-confirmed">0</strong>
+        </div>
+        <div class="strip-stat">
+          <span class="strip-label">Awaiting / Declined</span>
+          <strong class="strip-val muted-text" id="guest-stat-pending">0 / 0</strong>
+        </div>
+      </div>
+
+      <!-- Guest Filters -->
+      <div class="filter-bar">
+        <input type="search" id="guest-search" class="input" placeholder="Search guest name or group..." />
+        <select id="guest-filter-side" class="input select-sm">
+          <option value="all">Both Sides (Gabi &amp; Mina)</option>
+          <option value="Gabi">Gabi’s Side</option>
+          <option value="Mina">Mina’s Side</option>
+          <option value="Mutual">Mutual Friends</option>
+        </select>
+        <select id="guest-filter-status" class="input select-sm">
+          <option value="all">All RSVP Statuses</option>
+          <option value="not_sent">Not Invited Yet</option>
+          <option value="invited">Invitation Sent</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="declined">Declined</option>
+        </select>
+      </div>
+
+      <!-- Guest Table -->
+      <div class="card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Guest / Party Name</th>
+                <th>Side</th>
+                <th>Group</th>
+                <th>Headcount</th>
+                <th>Invitation Sent</th>
+                <th>RSVP Status</th>
+                <th>Notes</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="guest-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Venue Modal -->
+  <div class="modal-backdrop hidden" id="modal-venue" role="dialog" aria-modal="true" aria-labelledby="modal-venue-title">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="modal-venue-title">Add / Edit Venue</h3>
+        <button class="modal-close" data-close-modal="modal-venue" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="form-venue" class="modal-body">
+        <input type="hidden" id="venue-id" />
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="venue-name">Venue Name *</label>
+            <input type="text" id="venue-name" class="input" required placeholder="e.g. Safir Hotel" />
+          </div>
+          <div class="form-group">
+            <label for="venue-location">Location / City</label>
+            <input type="text" id="venue-location" class="input" placeholder="e.g. Downtown / Waterfront" />
+          </div>
+          <div class="form-group">
+            <label for="venue-base-cost">Base Quote / Venue Cost</label>
+            <input type="number" id="venue-base-cost" class="input" min="0" step="any" placeholder="e.g. 12000" />
+          </div>
+          <div class="form-group">
+            <label for="venue-capacity">Max Capacity (Guests)</label>
+            <input type="number" id="venue-capacity" class="input" min="0" placeholder="e.g. 250" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="venue-shortlisted" />
+            <span>Mark as Top Choice / Shortlisted</span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+        <h4 class="subhead">5-Star Ratings</h4>
+        <div class="rating-inputs-grid" id="venue-rating-inputs"></div>
+
+        <div class="divider"></div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="venue-included">Included by Venue (comma or new-line separated)</label>
+            <textarea id="venue-included" class="input textarea" rows="4" placeholder="Food &amp; Catering, Banquet Hall, Bridal Suite, Valet Parking"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="venue-excluded">Not Included / External Needed (comma or new-line separated)</label>
+            <textarea id="venue-excluded" class="input textarea" rows="4" placeholder="Tables &amp; Chairs, DJ &amp; Sound, Photographer, Wedding Planner"></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="venue-notes">Notes &amp; Observations</label>
+          <textarea id="venue-notes" class="input textarea" rows="2" placeholder="Contact person, pros/cons, corkage fees..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-venue" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Venue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Expense / Quote Modal -->
+  <div class="modal-backdrop hidden" id="modal-expense" role="dialog" aria-modal="true" aria-labelledby="modal-expense-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-expense-title">Add Quote / Cost Item</h3>
+        <button class="modal-close" data-close-modal="modal-expense" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="form-expense" class="modal-body">
+        <input type="hidden" id="expense-id" />
+        <div class="form-group">
+          <label for="expense-title">Item / Service Name *</label>
+          <input type="text" id="expense-title" class="input" required placeholder="e.g. DJ &amp; Lighting Package" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="expense-category">Category</label>
+            <select id="expense-category" class="input"></select>
+          </div>
+          <div class="form-group">
+            <label for="expense-source">Provided By</label>
+            <select id="expense-source" class="input">
+              <option value="external">External Vendor / Planner</option>
+              <option value="venue">Included / Venue Quote</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="expense-vendor">Vendor / Contact</label>
+            <input type="text" id="expense-vendor" class="input" placeholder="e.g. Safir Hotel / Studio X" />
+          </div>
+          <div class="form-group">
+            <label for="expense-amount">Total Quoted Amount *</label>
+            <input type="number" id="expense-amount" class="input" required min="0" step="any" placeholder="0.00" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="expense-due">Payment Due Date</label>
+            <input type="date" id="expense-due" class="input" />
+          </div>
+          <div class="form-group">
+            <label for="expense-initial-paid">Initial Deposit Paid (optional)</label>
+            <input type="number" id="expense-initial-paid" class="input" min="0" step="any" placeholder="0.00" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="expense-notes">Notes</label>
+          <textarea id="expense-notes" class="input textarea" rows="2" placeholder="Quote details, contract terms..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-expense" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Cost Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Log Payment Modal -->
+  <div class="modal-backdrop hidden" id="modal-payment" role="dialog" aria-modal="true" aria-labelledby="modal-payment-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-payment-title">Log Payment</h3>
+        <button class="modal-close" data-close-modal="modal-payment" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="payment-summary-box" id="payment-modal-summary"></div>
+        <form id="form-payment" class="stack-form">
+          <input type="hidden" id="payment-expense-id" />
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="payment-amount">Payment Amount *</label>
+              <input type="number" id="payment-amount" class="input" required min="0.01" step="any" placeholder="0.00" />
+            </div>
+            <div class="form-group">
+              <label for="payment-date">Payment Date *</label>
+              <input type="date" id="payment-date" class="input" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="payment-note">Payment Note / Method</label>
+            <input type="text" id="payment-note" class="input" placeholder="e.g. Bank transfer, 2nd installment, Cash" />
+          </div>
+          <button class="btn btn-primary full-width" type="submit">Record Payment</button>
+        </form>
+
+        <div class="divider"></div>
+        <h4 class="subhead">Payment History</h4>
+        <div id="payment-history-list" class="payment-history"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guest Modal -->
+  <div class="modal-backdrop hidden" id="modal-guest" role="dialog" aria-modal="true" aria-labelledby="modal-guest-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-guest-title">Add / Edit Guest</h3>
+        <button class="modal-close" data-close-modal="modal-guest" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="form-guest" class="modal-body">
+        <input type="hidden" id="guest-id" />
+        <div class="form-group">
+          <label for="guest-name">Guest / Family / Party Name *</label>
+          <input type="text" id="guest-name" class="input" required placeholder="e.g. Uncle Mark &amp; Family" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="guest-side">Side</label>
+            <select id="guest-side" class="input">
+              <option value="Gabi">Gabi’s Side</option>
+              <option value="Mina">Mina’s Side</option>
+              <option value="Mutual">Mutual</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="guest-group">Group</label>
+            <input type="text" id="guest-group" class="input" placeholder="e.g. Family, College Friends" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="guest-count">Number of Guests (Headcount)</label>
+            <input type="number" id="guest-count" class="input" min="1" value="1" required />
+          </div>
+          <div class="form-group">
+            <label for="guest-status">RSVP Status</label>
+            <select id="guest-status" class="input">
+              <option value="not_sent">Not Invited Yet</option>
+              <option value="invited">Invitation Sent (Awaiting)</option>
+              <option value="confirmed">Confirmed Attending</option>
+              <option value="declined">Declined</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="guest-sent" />
+            <span>Invitation has been sent</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label for="guest-notes">Notes (Dietary, table, phone)</label>
+          <input type="text" id="guest-notes" class="input" placeholder="Optional notes..." />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-guest" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Guest</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cloud Sync & Share Modal -->
+  <div class="modal-backdrop hidden" id="modal-sync" role="dialog" aria-modal="true" aria-labelledby="modal-sync-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-sync-title">Share &amp; Cloud Sync (Gabi &amp; Mina)</h3>
+        <button class="modal-close" data-close-modal="modal-sync" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">
+          Your data saves automatically in this browser. To sync live between <strong>Gabi &amp; Mina’s</strong> phones/laptops anywhere, connect a free <strong>Supabase</strong> project below, or export/import a backup file.
+        </p>
+
+        <div class="sync-box">
+          <div class="form-group">
+            <label for="sync-supabase-url">Supabase Project URL</label>
+            <input
+              type="url"
+              id="sync-supabase-url"
+              class="input"
+              placeholder="https://your-project-ref.supabase.co"
+            />
+          </div>
+          <div class="form-group">
+            <label for="sync-supabase-key">Supabase Publishable / Anon Key</label>
+            <input
+              type="password"
+              id="sync-supabase-key"
+              class="input"
+              placeholder="sb_publishable_... or eyJhbGci..."
+            />
+          </div>
+          <div class="form-group">
+            <label for="sync-room-id">Shared Wedding ID</label>
+            <input
+              type="text"
+              id="sync-room-id"
+              class="input"
+              value="gabi-mina-2027"
+              placeholder="gabi-mina-2027"
+            />
+          </div>
+          <p class="hint" id="sync-hint">
+            Use the same Supabase URL, Key, and Shared Wedding ID on both Gabi &amp; Mina’s devices to sync automatically.
+          </p>
+          <div class="sync-actions-row">
+            <button class="btn btn-primary btn-sm" id="btn-save-sync-url" type="button">Connect &amp; Sync</button>
+            <button class="btn btn-outline btn-sm" id="btn-sync-push" type="button">↑ Push to Supabase</button>
+            <button class="btn btn-outline btn-sm" id="btn-sync-pull" type="button">↓ Pull from Supabase</button>
+            <button class="btn btn-ghost btn-sm" id="btn-sync-disconnect" type="button">Disconnect</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <h4 class="subhead">Manual Backup (JSON)</h4>
+        <div class="sync-actions-row">
+          <button class="btn btn-outline btn-sm" id="btn-export-json" type="button">Download Backup (.json)</button>
+          <label class="btn btn-outline btn-sm file-btn">
+            Import Backup (.json)
+            <input type="file" id="input-import-json" accept="application/json" hidden />
+          </label>
+          <button class="btn btn-ghost btn-sm danger-text" id="btn-reset-demo" type="button">Reset Sample Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="modal-settings-title">Planner Settings</h3>
+        <button class="modal-close" data-close-modal="modal-settings" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="form-settings" class="modal-body">
+        <div class="form-group">
+          <label for="setting-currency">Currency Symbol</label>
+          <select id="setting-currency" class="input">
+            <option value="$">USD ($)</option>
+            <option value="E£">EGP (E£)</option>
+            <option value="€">EUR (€)</option>
+            <option value="£">GBP (£)</option>
+            <option value="AED ">AED</option>
+            <option value="SAR ">SAR</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="setting-date">Wedding Date</label>
+          <input type="date" id="setting-date" class="input" value="2027-10-15" required />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-settings" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
